@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes: {{ produto.descricao }}</title>
+    <link rel="stylesheet" href="{% static 'comercial/style.css' %}">
+</head>
+<body>
+    <h1>Detalhes do Produto: {{ produto.descricao }}</h1>
+    
+    <ul class="detail-list">
+        <li><strong>ID:</strong> {{ produto.id }}</li>
+        <li><strong>Descrição:</strong> {{ produto.descricao }}</li>
+        <li><strong>Categoria:</strong> {{ produto.categoria.nome|default:"Não Definida" }}</li>
+        <li><strong>Quantidade em Estoque:</strong> {{ produto.quantidade }}</li>
+        <li><strong>Valor Unitário:</strong> R$ {{ produto.valor|floatformat:2 }}</li>
+        <li><strong>Observação:</strong> {{ produto.observacao|default:"Nenhuma" }}</li>
+    </ul>
+
+    <div class="detail-actions">
+        <br>
+        <a href="{% url 'editar_produto' produto.id %}" class="action-btn edit-btn"> Editar Produto </a>
+        <a href="{% url 'listagem_produtos' %}">Voltar para a Listagem</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+    <link rel="stylesheet" href="{% static 'comercial/style.css' %}">
+</head>
+<body>
+    <h1>{{ titulo }}</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Categoria</th>
+                <th>Descrição</th>
+                <th>Quantidade</th>
+                <th>Valor</th>
+                <th>Observação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Itera sobre a lista 'produtos' enviada pelo views.py #}
+            {% for produto in produtos %}
+            <tr>
+                <td>{{ produto.id }}</td>
+                <td>{{ produto.categoria.nome|default:"Não Definida" }}</td>
+                <td>{{ produto.descricao }}</td>
+                <td>{{ produto.quantidade }}</td>
+                <td>R$ {{ produto.valor|floatformat:2 }}</td>
+                <td>{{ produto.observacao|default:"-" }}</td>
+                
+                <td style="white-space: nowrap;">
+                    <a href="{% url 'detalhe_produto' produto.id %}" class="action-btn view-btn">Visualizar</a> 
+                    <a href="{% url 'editar_produto' produto.id %}" class="action-btn edit-btn">Editar</a> 
+                    <a href="{% url 'excluir_produto' produto.id %}" class="action-btn delete-btn">Excluir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{% url 'adicionar_produto' %}" class="add-button"> ADICIONAR NOVO PRODUTO </a>
+</body>
+</html>
